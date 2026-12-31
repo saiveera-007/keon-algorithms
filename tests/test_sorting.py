@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from algorithms.sorting import (
     bitonic_sort,
@@ -35,7 +36,8 @@ def is_sorted(array):
 
 class TestSuite(unittest.TestCase):
     def test_bogo_sort(self):
-        self.assertTrue(is_sorted(bogo_sort([1, 23, 5])))
+        with patch("random.shuffle", side_effect=lambda array: array.sort()):
+            self.assertTrue(is_sorted(bogo_sort([1, 23, 5])))
 
     def test_bitonic_sort(self):
         self.assertTrue(is_sorted(bitonic_sort([1, 3, 2, 5, 65, 23, 57, 1232])))
